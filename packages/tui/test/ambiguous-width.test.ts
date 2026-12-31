@@ -23,13 +23,14 @@ function screenAt(width: number, columns: number, rows: number, draw: (frame: Fr
   return app.screen()
 }
 
+const drawSlider = (f: Frame) =>
+  Slider.Root(f, { id: "s", label: "Vol", defaultValue: 50, format: (v) => `±${v}` }, (r) =>
+    Slider.Content(r, f.rect),
+  )
+
 test("a slider measures its label and value at the frame's ambiguous character width", () => {
-  const draw = (f: Frame) =>
-    Slider.Root(f, { id: "s", label: "Vol", defaultValue: 50, format: (v) => `±${v}` }, (r) =>
-      Slider.Content(r, f.rect),
-    )
-  assert.deepEqual(screenAt(1, 12, 1, draw), ["Vol ==O- ±50"])
-  assert.deepEqual(screenAt(2, 12, 1, draw), ["Vol =O- ±50"])
+  assert.deepEqual(screenAt(1, 12, 1, drawSlider), ["Vol ==O- ±50"])
+  assert.deepEqual(screenAt(2, 12, 1, drawSlider), ["Vol =O- ±50"])
 })
 
 test("tabs measure their labels at the frame's ambiguous character width", () => {
